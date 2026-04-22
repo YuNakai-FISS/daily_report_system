@@ -182,9 +182,8 @@ public class EmployeeAction extends ActionBase {
      */
     public void update() throws ServletException, IOException {
 
-        if (checkAdmin()) {
             //CSRF対策 tokenのチェック
-            if (checkToken()) {
+        if (checkAdmin() && checkToken()) { //追記
                 //パラメータの値を元に従業員情報のインスタンスを作成する
                 EmployeeView ev = new EmployeeView(
                         toNumber(getRequestParam(AttributeConst.EMP_ID)),
@@ -222,7 +221,6 @@ public class EmployeeAction extends ActionBase {
                 }
             } 
         }
-    }
     
     /**
      * 論理削除を行う
