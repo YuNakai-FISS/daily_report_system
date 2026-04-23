@@ -12,7 +12,7 @@ public class ReportValidator {
         List<String> errors = new ArrayList<String>();
         
         String titleError = validateTitle(rv.getTitle());
-        if (!titleError.equals(" ")) {
+        if (!titleError.equals("")) {
             errors.add(titleError);
         }
         
