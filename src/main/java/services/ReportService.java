@@ -21,7 +21,7 @@ public class ReportService extends ServiceBase {
         return ReportConverter.toViewList(reports);
     }
 
-    public long countAlloMine(EmployeeView employee) {
+    public long countAllMine(EmployeeView employee) {
         long count = (long) em.createNamedQuery(JpaConst.Q_REP_COUNT_ALL_MINE, Long.class)
             .setParameter(JpaConst.JPQL_PARM_EMPLOYEE, EmployeeConverter.toModel(employee))
             .getSingleResult();
@@ -35,7 +35,7 @@ public class ReportService extends ServiceBase {
         return ReportConverter.toViewList(reports);
     }
     
-    public long countALL() {
+    public long countAll() {
         long reports_count = (long) em.createNamedQuery(JpaConst.Q_REP_COUNT, Long.class)
                 .getSingleResult();
         return reports_count;
